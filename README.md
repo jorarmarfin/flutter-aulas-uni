@@ -62,7 +62,8 @@ El archivo `aulas.json` contiene un array de aulas con la siguiente estructura:
       "codigo": "A-101",
       "nombre": "Laboratorio de Física I",
       "sector": "Sector A",
-      "capacidad": 30
+      "aula": "C1-278",
+      "sede": "Lima",
     }
   ]
 }
