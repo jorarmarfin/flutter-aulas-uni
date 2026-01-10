@@ -1,0 +1,18 @@
+{
+  "aulas": [
+    {
+      "codigo": "20419K",
+      "nombre": "ABAD CAYCHO ARIAN ESTEFANO",
+      "sector": "C",
+      "sede": "Lima",
+      "aula": "C1-278"
+    },
+    {
+      "codigo": "20768E",
+      "nombre": "ABAD JANAMPA STEVEN OMAR",
+      "sector": "C",
+      "sede": "Lima",
+      "aula": "C1-118"
+    }
+  ]
+}

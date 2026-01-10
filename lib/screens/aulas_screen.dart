@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../config/theme.dart';
 import '../models/aula.dart';
 import '../providers/aulas_provider.dart';
+import 'info_screen.dart';
 
 class AulasScreen extends ConsumerWidget {
   const AulasScreen({super.key});
@@ -18,6 +19,19 @@ class AulasScreen extends ConsumerWidget {
           style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.info_outline, size: 28),
+            tooltip: 'Información',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const InfoScreen()),
+              );
+            },
+          ),
+          const SizedBox(width: 8),
+        ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(24.0),

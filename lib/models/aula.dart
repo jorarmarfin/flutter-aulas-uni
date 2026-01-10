@@ -33,12 +33,26 @@ class Aula {
     };
   }
 
+  /// Normaliza el texto removiendo acentos y convirtiéndolo a minúsculas
+  static String _normalizeText(String text) {
+    const withAccents = 'áéíóúàèìòùäëïöüâêîôûãõñÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑ';
+    const withoutAccents = 'aeiouaeiouaeiouaeiouaonAEIOUAEIOUAEIOUAEIOUAON';
+
+    String normalized = text.toLowerCase();
+
+    for (int i = 0; i < withAccents.length; i++) {
+      normalized = normalized.replaceAll(withAccents[i], withoutAccents[i]);
+    }
+
+    return normalized;
+  }
+
   bool matchesSearch(String query) {
-    final lowerQuery = query.toLowerCase();
-    return codigo.toLowerCase().contains(lowerQuery) ||
-        nombre.toLowerCase().contains(lowerQuery) ||
-        sector.toLowerCase().contains(lowerQuery) ||
-        aula.toLowerCase().contains(lowerQuery) ||
-        sede.toLowerCase().contains(lowerQuery);
+    final normalizedQuery = _normalizeText(query);
+    return _normalizeText(codigo).contains(normalizedQuery) ||
+        _normalizeText(nombre).contains(normalizedQuery) ||
+        _normalizeText(sector).contains(normalizedQuery) ||
+        _normalizeText(aula).contains(normalizedQuery) ||
+        _normalizeText(sede).contains(normalizedQuery);
   }
 }
